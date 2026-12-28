@@ -1,34 +1,67 @@
-![Project Reverse](42/poster.png)
-
 # Project Reverse
 
-A mod for Project Zomboid Build 42.
+![Project Reverse](42/poster.png)
 
-*You died in the last city on Earth. You woke up in Kentucky on July 4, 1993, in someone else's body, with two lives in one mind.*
+A mod for Project Zomboid Build 42 that adds the Time Traveler, an occupation with four traits of its own.
 
-It adds a new occupation, the **Time Traveler**, with four traits that nobody else can have.
+This page is for developers. For players: [Description](DESCRIPTION.md) and [Changelog](CHANGELOG.md).
 
-| Trait | What it does |
+## Run it from source
+
+You need Project Zomboid 42.23.0 or newer.
+
+1. Open a terminal in the folder `Zomboid/mods` in your user folder and clone the repository there:
+
+   ```
+   git clone https://github.com/skaraam/pz-project-reverse.git ProjectReverse
+   ```
+
+2. Turn the mod on in the game's mod list
+3. Start a new game for testing, so that your real saves stay safe
+
+If you also have the mod from the Steam Workshop, the game uses that copy. Unsubscribe while you work on this one.
+
+## Where things are
+
+| What | Where |
 |---|---|
-| Two Minds | You learn skills 1.5 times as fast, and zombies cause half the usual panic. But you are never quite content, and some nights bring bad dreams |
-| Finally Understood | In dire need, your older self may send you a small package with what you need |
-| Premonition | You sense zombies that sneak up on you. Once in a long while, a deadly attack misses. If you do die, your next Time Traveler is you again and remembers |
-| Knowledge from the Future | You know every blueprint from the future that your other mods add, such as [Scrap Gadgets](https://github.com/skaraam/pz-scrap-gadgets) |
+| Traits, one file each | `42/media/lua/shared/ProjectReverse` |
+| Effects, warnings, options and debug menu | `42/media/lua/client/ProjectReverse` |
+| Occupation and traits for the game | `42/media/scripts`, `42/media/registries.lua` |
+| Sandbox settings | `42/media/sandbox-options.txt` |
+| Texts | `42/media/lua/shared/Translate` |
+| Icons | `42/media/ui/Traits`, `42/media/textures` |
 
-Every number is a sandbox setting.
+`mod.info` and the pictures for the mod list are in `42`.
 
-## Requirements
+## How it works
 
-- Project Zomboid 42.23.0 or newer
-- Single-player
+| Trait | File | In short |
+|---|---|---|
+| Two Minds | `TwoMinds.lua` | Adds extra XP after the game has added the normal XP, and changes panic and mood |
+| Finally Understood | `CarePackages.lua` | Looks for a need once every in-game minute. `PR.NEEDS` lists the needs, the most urgent first |
+| Premonition | `EarlyWarning.lua`, `LastVision.lua`, `SecondChance.lua` | Warning, the attack that misses, and coming back after death |
+| Knowledge from the Future | `Knowledge.lua` | Teaches every blueprint that a mod has added |
 
-## Install
+- `Common.lua` has the helpers that all traits share, and `Log.lua` has the settings and the log
+- What belongs to a character is saved with the character. The memory for Second Chance is saved with the world
+- The game reads an occupation's trait points only once, so `Points.lua` makes the occupation again when the character screen opens
 
-Copy this repository into `Zomboid/mods/ProjectReverse` in your user folder, so that the `42` folder is directly inside it. Then turn the mod on in the game.
+## Debugging
 
-## For mod authors
+The mod writes to `Zomboid/console.txt` in your user folder. Each line looks like this:
 
-Your mod can add its own blueprints to Knowledge from the Future. Once all mods are loaded, call this for each recipe, with its name without the module:
+```
+[ProjectReverse] level=INFO event=care_package
+```
+
+- **Log level:** Options, Mods, Project Reverse. The levels are TRACE, DEBUG, INFO, WARN and ERROR
+- **Debug menu:** in the same place, off by default. Right-click the ground to trigger each trait
+- In code that runs in every frame, ask `ProjectReverse.logs("DEBUG")` before you build a message
+
+## Use it in your mod
+
+Your mod can add its own blueprints to Knowledge from the Future. Call this for each recipe, with its name without the module:
 
 ```lua
 Events.OnGameStart.Add(function()
@@ -36,11 +69,24 @@ Events.OnGameStart.Add(function()
 end)
 ```
 
-## Where things are
+This function won't change, so mods that use it keep working.
 
-| What | Where |
-|---|---|
-| Traits | `42/media/lua/shared/ProjectReverse` |
-| Effects, warnings, options and debug menu | `42/media/lua/client/ProjectReverse` |
-| Texts | `42/media/lua/shared/Translate` |
-| Occupation and traits for the game | `42/media/scripts`, `42/media/registries.lua` |
+## Translations
+
+Copy the folder `42/media/lua/shared/Translate/EN`, name it after your language as the game does, and translate the texts on the right side. Keep `%1`, `%2` and `<br>` as they are. A percent sign in `IG_UI.json` is written `%%`.
+
+## Contributing
+
+- **Bugs:** [open an issue](https://github.com/skaraam/pz-project-reverse/issues) with what you did, what happened, the game's version, your other mods, and the lines with `[ProjectReverse]` from `console.txt`
+- **Changes:** open a pull request. Keep it to one topic and say how you tried it in the game
+- **Code:** everything is in the global table `ProjectReverse`. Hook into the game's functions and don't replace whole files of the game
+- **Your own work only:** no code or art copied from the game or from other mods
+- Contributions are under the same license as the mod
+
+## License
+
+Copyright (C) 2026 skaraam
+
+This program is free software: you can redistribute it and/or modify it under the terms of the GNU General Public License as published by the Free Software Foundation, either version 3 of the License, or (at your option) any later version.
+
+This program is distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the [GNU General Public License](LICENSE) for more details.
