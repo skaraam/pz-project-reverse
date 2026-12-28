@@ -4,7 +4,7 @@
 
 A mod for Project Zomboid Build 42 that adds the Time Traveler, an occupation with four traits of its own.
 
-This page is for developers. For players: [Description](DESCRIPTION.md) and [Changelog](CHANGELOG.md).
+This page is for developers. For players: [Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3865025474), [Description](DESCRIPTION.md) and [Changelog](CHANGELOG.md).
 
 ## Run it from source
 
