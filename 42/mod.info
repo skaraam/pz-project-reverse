@@ -1,0 +1,8 @@
+name=Project Reverse
+id=ProjectReverse
+author=skaraam
+description=Adds the Time Traveler occupation. You died in the last city on Earth and woke up in July 1993, in someone else's body, with two lives in one mind. Single-player only for now.
+poster=poster.png
+icon=icon.png
+modversion=0.7.0
+versionMin=42.23.0

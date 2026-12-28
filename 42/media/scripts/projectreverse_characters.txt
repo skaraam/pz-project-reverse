@@ -1,0 +1,54 @@
+module ProjectReverse
+{
+    character_trait_definition projectreverse:twominds
+    {
+        IsProfessionTrait = true,
+        DisabledInMultiplayer = false,
+        CharacterTrait = projectreverse:twominds,
+        Cost = 0,
+        UIName = UI_trait_ProjectReverseTwoMinds,
+        UIDescription = UI_trait_ProjectReverseTwoMindsDesc,
+        MutuallyExclusiveTraits = base:fastlearner;base:slowlearner;base:crafty,
+    }
+
+    character_trait_definition projectreverse:finallyunderstood
+    {
+        IsProfessionTrait = true,
+        DisabledInMultiplayer = false,
+        CharacterTrait = projectreverse:finallyunderstood,
+        Cost = 0,
+        UIName = UI_trait_ProjectReverseFinallyUnderstood,
+        UIDescription = UI_trait_ProjectReverseFinallyUnderstoodDesc,
+    }
+
+    character_trait_definition projectreverse:premonition
+    {
+        IsProfessionTrait = true,
+        DisabledInMultiplayer = false,
+        CharacterTrait = projectreverse:premonition,
+        Cost = 0,
+        UIName = UI_trait_ProjectReversePremonition,
+        UIDescription = UI_trait_ProjectReversePremonitionDesc,
+    }
+
+    character_trait_definition projectreverse:knowledgefromthefuture
+    {
+        IsProfessionTrait = true,
+        DisabledInMultiplayer = false,
+        CharacterTrait = projectreverse:knowledgefromthefuture,
+        Cost = 0,
+        UIName = UI_trait_ProjectReverseKnowledgeFromTheFuture,
+        UIDescription = UI_trait_ProjectReverseKnowledgeFromTheFutureDesc,
+    }
+
+    character_profession_definition projectreverse:timetraveler
+    {
+        CharacterProfession = projectreverse:timetraveler,
+        Cost = 0,
+        UIName = UI_prof_ProjectReverseTimeTraveler,
+        UIDescription = UI_profdesc_ProjectReverseTimeTraveler,
+        IconPathName = profession_timetraveler,
+        GrantedTraits = projectreverse:twominds;projectreverse:premonition;projectreverse:finallyunderstood;projectreverse:knowledgefromthefuture,
+        XPBoosts = Electricity=3;Maintenance=2;Mechanics=1;Doctor=1,
+    }
+}
